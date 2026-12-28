@@ -1,0 +1,12 @@
+{
+	"name": "IRlinkedzachdf93",
+	"properties": {
+		"type": "SelfHosted",
+		"typeProperties": {
+			"linkedInfo": {
+				"resourceId": "/subscriptions/c44caa8e-84f3-412d-8768-e02a2d20b83e/resourcegroups/azure_bdazj/providers/Microsoft.DataFactory/factories/zachdf93/integrationruntimes/LocalMySQL-IR",
+				"authorizationType": "Rbac"
+			}
+		}
+	}
+}

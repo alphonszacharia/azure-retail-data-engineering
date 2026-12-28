@@ -1,0 +1,13 @@
+{
+	"name": "LS_Databricks",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405607174555261.1.azuredatabricks.net",
+			"authentication": "MSI",
+			"workspaceResourceId": "/subscriptions/c44caa8e-84f3-412d-8768-e02a2d20b83e/resourceGroups/rg-retail-de/providers/Microsoft.Databricks/workspaces/adb-retail-de"
+		}
+	}
+}
