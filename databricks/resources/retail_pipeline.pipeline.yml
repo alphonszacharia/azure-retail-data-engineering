@@ -1,0 +1,12 @@
+resources:
+  pipelines:
+    pipeline_pl_retail_medallion:
+      name: PL_Retail_Medallion
+      libraries:
+        - glob:
+            include: /Workspace/Users/zachariajames93@outlook.com/PL_Retail_Medallion/transformations/**
+      schema: bronze
+      photon: true
+      catalog: retail_catalog
+      serverless: true
+      root_path: /Workspace/Users/zachariajames93@outlook.com/PL_Retail_Medallion

@@ -1,0 +1,11 @@
+resources:
+  jobs:
+    JOB_Retail_Medallion:
+      name: JOB_Retail_Medallion
+      tasks:
+        - task_key: Run_Retail_Medallion
+          pipeline_task:
+            pipeline_id: 856b6673-1f6d-4496-958b-88115f280d3e
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
