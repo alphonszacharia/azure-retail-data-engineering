@@ -1,0 +1,55 @@
+table dim_product
+	lineageTag: fe37f782-5912-4ee2-acb0-fd2d7215b934
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9721fe71-45b8-4d81-881b-00d09dc600e0
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 5127728b-7c68-41e0-97d1-a7f0c2b8520f
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 9318414f-001a-4480-9309-b18690bf65c5
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_price
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: 4c46d955-6504-42f8-911c-e3370e0e9bd1
+		summarizeBy: none
+		sourceColumn: current_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_product = m
+		mode: directQuery
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-7405607174555261.1.azuredatabricks.net", "/sql/1.0/warehouses/a652f40602efa6e7", [Catalog = "", Database = ""]),
+				    retail_catalog_Database = Source{[Name="retail_catalog",Kind="Database"]}[Data],
+				    gold_Schema = retail_catalog_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_product_View = gold_Schema{[Name="dim_product",Kind="View"]}[Data]
+				in
+				    dim_product_View
+
+	annotation PBI_ResultType = Table
+

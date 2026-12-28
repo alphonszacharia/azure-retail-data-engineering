@@ -1,0 +1,96 @@
+table dim_date
+	lineageTag: 1500c5e5-cc4a-4aae-a2d4-bd9c938b33fd
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8fad8741-a551-4439-a09b-f92a306d2807
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_date
+		dataType: dateTime
+		formatString: Long Date
+		sourceProviderType: date
+		lineageTag: caf40d5c-4c4f-4ed7-9536-b68a519072df
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 11e789e0-09df-4264-9725-460d56c52959
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a619e23f-6a76-43fc-b432-e9fea9a5bd07
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 47c3e1fa-f40a-4a56-815a-980c4cf046d1
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 16b02cf4-9c10-40b6-bd44-90bab0e0322d
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7fb03a8d-eb0c-4be3-99e4-4d3eda58f571
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: c7e215e6-ebf1-42f6-9e4c-b4167a211292
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: directQuery
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-7405607174555261.1.azuredatabricks.net", "/sql/1.0/warehouses/a652f40602efa6e7", [Catalog = "", Database = ""]),
+				    retail_catalog_Database = Source{[Name="retail_catalog",Kind="Database"]}[Data],
+				    gold_Schema = retail_catalog_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_date_View = gold_Schema{[Name="dim_date",Kind="View"]}[Data]
+				in
+				    dim_date_View
+
+	annotation PBI_ResultType = Table
+

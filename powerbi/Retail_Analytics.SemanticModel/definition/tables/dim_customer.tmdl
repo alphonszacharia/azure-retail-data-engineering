@@ -1,0 +1,102 @@
+table dim_customer
+	lineageTag: 4801d770-b9a0-475c-9f61-4d1536b0eee0
+
+	column customer_key
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4a815d3d-ca7f-4725-b03e-b99e04c803ed
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 72d9e250-f423-4545-aa42-6dfd044bad48
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 0e0861bc-6873-4cff-a9a2-316f34bb8ae3
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 38bc2451-956c-4065-80e4-081759e83722
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: eb7a0432-3054-4837-b79e-e82f9065277e
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_from
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: a75b1b79-b33d-4384-8a15-691f4a3bd7e8
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column recorded_from
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 5d528787-cf91-4619-91f8-c800d5c898d2
+		summarizeBy: none
+		sourceColumn: recorded_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_to
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: c35e9604-fc58-49c8-b80d-f2e90e72baf5
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 04b0f19c-5466-4387-b8af-465f792e1ed1
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: directQuery
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-7405607174555261.1.azuredatabricks.net", "/sql/1.0/warehouses/a652f40602efa6e7", [Catalog = "", Database = ""]),
+				    retail_catalog_Database = Source{[Name="retail_catalog",Kind="Database"]}[Data],
+				    gold_Schema = retail_catalog_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_customer_View = gold_Schema{[Name="dim_customer",Kind="View"]}[Data]
+				in
+				    dim_customer_View
+
+	annotation PBI_ResultType = Table
+

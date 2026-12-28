@@ -1,0 +1,16 @@
+relationship e55ae8ad-d8c8-c33c-9284-7484847b0a3c
+	fromColumn: fact_sales.product_id
+	toColumn: dim_product.product_id
+
+relationship 80e81c31-c18f-6944-78bb-82dba3cbf0c1
+	fromColumn: fact_sales.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship 1103d686-fb2b-28ef-a1a5-ff5e5d6c5d40
+	fromColumn: fact_sales.date_key
+	toColumn: dim_date.date_key
+
+relationship 90c29ece-5d26-d1ba-63b0-152b728f309d
+	fromColumn: fact_sales.store_id
+	toColumn: dim_store.store_id
+

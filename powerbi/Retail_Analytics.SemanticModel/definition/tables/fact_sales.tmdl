@@ -1,0 +1,149 @@
+table fact_sales
+	lineageTag: 870d4539-d5c7-426b-9bd7-fa89835ac9a3
+
+	measure 'Total Revenue' =
+			
+			SUM(fact_sales[sales_amount])
+		lineageTag: 6281b582-de9b-442b-8436-2782fb6263f6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Transactions' =
+			
+			DISTINCTCOUNT(fact_sales[sale_id])
+		formatString: 0
+		lineageTag: 997b198a-10f1-48a6-869c-c905aea31d65
+
+	measure 'Total Quantity' =
+			
+			SUM(fact_sales[quantity])
+		formatString: 0
+		lineageTag: adb3de19-09f9-49d2-b7bc-933fc8de545e
+
+	measure 'Unique Customers' =
+			
+			DISTINCTCOUNT(fact_sales[customer_id])
+		formatString: 0
+		lineageTag: e3c5b5e8-c027-4057-bc89-f9e5d4fc47d2
+
+	measure 'Average Transaction Value' =
+			
+			DIVIDE([Total Revenue], [Total Transactions])
+		lineageTag: ba1627e3-edc6-4bbe-becb-cb072c2935a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sale_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 65dab08b-aaf8-4e7e-a8f3-b0fd275ae1d8
+		summarizeBy: sum
+		sourceColumn: sale_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 81ac8563-150e-4341-864a-53e1fe86f73d
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: string
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 4c57465d-ff15-4bc7-931c-71b60504c2cb
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 28698367-4239-40f6-8763-e2d9900d45f4
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 610ca436-1282-4525-9722-4e9d5d41d780
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: db654d73-ab79-4a61-aba3-8bb4aa2b25ef
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 637298af-adbc-48c3-9705-0b19f07bb4b7
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c0550050-6c60-4faa-94ac-43481a913500
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		sourceProviderType: decimal(10, 2)
+		lineageTag: ed3b62f1-7f1f-4ea5-88fe-f85dfcd5e163
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sales_amount
+		dataType: double
+		sourceProviderType: decimal(21, 2)
+		lineageTag: f8763b34-932b-4f7b-88fa-611879d9cdcc
+		summarizeBy: sum
+		sourceColumn: sales_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_sales = m
+		mode: directQuery
+		source =
+				let
+				    Source = Databricks.Catalogs("adb-7405607174555261.1.azuredatabricks.net", "/sql/1.0/warehouses/a652f40602efa6e7", [Catalog = "", Database = ""]),
+				    retail_catalog_Database = Source{[Name="retail_catalog",Kind="Database"]}[Data],
+				    gold_Schema = retail_catalog_Database{[Name="gold",Kind="Schema"]}[Data],
+				    fact_sales_View = gold_Schema{[Name="fact_sales",Kind="View"]}[Data]
+				in
+				    fact_sales_View
+
+	annotation PBI_ResultType = Table
+
